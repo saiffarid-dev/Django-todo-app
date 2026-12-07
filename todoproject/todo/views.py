@@ -21,7 +21,7 @@ def task_create(request):
 
 def task_update(request, pk):
     task = get_object_or_404(Task, pk=pk)
-    if request.modle == 'POST':
+    if request.method == 'POST':
         title = request.POST.get('title', '').strip()
         description = request.POST.get('description', '').strip()
         completed = request.POST.get('completed') == 'on'
@@ -41,3 +41,11 @@ def task_delete(request, pk):
         task.delete()
         return redirect(reverse('todo:task_list'))
     return render(request, 'todo/task_confirm_delete.html', {'task': task})
+
+
+def task_toggle_complete(request, pk):
+    task = get_object_or_404(Task, pk=pk)
+    if request.method == 'POST':
+        task.completed = not task.completed
+        task.save()
+    return redirect('todo:task_list')
